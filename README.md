@@ -8,16 +8,7 @@ An Arduino UNO Q hosts both halves of this Quad-X project. A Streamlit dashboard
 
 ## How commands reach the motors
 
-```mermaid
-flowchart LR
-    Browser[Browser] -->|Wi-Fi| UI[Streamlit on UNO Q]
-    UI -->|Bridge| RC[RC inputs]
-    Radio[RF24 receiver] --> RC
-    RC --> Smooth[Deadband and slew limits]
-    Smooth --> PID[Angle and rate control]
-    IMU[MPU6050] --> Filter[Complementary filter] --> PID
-    PID --> Mixer[Quad-X mixer] --> ESC[Four ESC outputs]
-```
+![The STM32 estimates attitude, computes PID corrections and mixes four motor outputs.](docs/architecture.svg)
 
 The sketch targets a 500 Hz control loop. Roll and pitch use angle targets, while yaw uses a rate target. The mixer combines corrections with throttle. The dashboard displays requested channel values and a static motor diagram. It does not measure motor speeds.
 
