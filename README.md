@@ -2,6 +2,8 @@
 
 An Arduino UNO Q hosts both halves of this Quad-X project. A Streamlit dashboard on the Linux side sends pilot inputs over Arduino Bridge. The STM32U585 reads the MPU6050, estimates attitude, runs the controller and drives four ESC outputs. An RF24 receiver can also write pilot inputs.
 
+![Quad-X prototype with the Arduino UNO Q mounted between the four motors](docs/images/quadcopter.png)
+
 [Arduino sketch](firmware/QuadX/QuadX.ino) · [Dashboard](dashboard/main.py) · [Interface check](tests/check_bridge.py)
 
 ## How commands reach the motors
